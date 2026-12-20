@@ -10,13 +10,14 @@ const staleNote = (f: { stale: boolean; fetchedAt: string }) =>
     : "";
 
 export function formatPeriod(p: Period, detailed: boolean): string {
+  // NWS's detailed paragraph already gives the temperature and the chance of precipitation.
+  if (detailed) return `${p.name}: ${p.detailedForecast}`;
   const temp =
     p.temperature === null ? "" : `, ${p.temperature}${p.temperatureUnit}`;
   const rain = p.precipitationChance
     ? `, ${p.precipitationChance}% chance of precipitation`
     : "";
-  const text = detailed ? p.detailedForecast : p.shortForecast;
-  return `${p.name}: ${text}${temp}${detailed ? "" : rain}`;
+  return `${p.name}: ${p.shortForecast}${temp}${rain}`;
 }
 
 export function formatForecast(f: Forecast, detailed: boolean): string {

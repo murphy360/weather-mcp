@@ -24,7 +24,7 @@ test("forecast: the default place, three periods, NWS's words", async () => {
   assert.match(r.text, /Forecast for Exampleville, OH/);
   assert.match(
     r.text,
-    /Tonight: Snow Showers Likely\. A made-up paragraph for period 2\., 22F/,
+    /Tonight: Snow Showers Likely\. A made-up paragraph for period 2\.\n/,
   );
   assert.doesNotMatch(r.text, /Monday Night/);
   assert.equal((r.data.periods as unknown[]).length, 3);
