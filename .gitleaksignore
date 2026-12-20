@@ -1,0 +1,1 @@
+# Test-only API key in the HTTP tests, not a real secret.
