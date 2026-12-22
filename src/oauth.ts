@@ -203,13 +203,18 @@ export class OwnerOAuthProvider implements OAuthServerProvider {
   ): string {
     const app = esc(client.client_name ?? "An MCP client");
     const dest = esc(new URL(params.redirectUri).host);
+    // Which server this is, so the person types that server's password (each has its own).
+    const resource = new URL(this.opts.resourceUrl);
+    const server = esc(
+      `${resource.host}${resource.pathname.replace(/\/+$/, "")}`,
+    );
     return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Authorize Signal access</title>
+<title>Authorize Weather access</title>
 <style>body{font-family:system-ui,sans-serif;max-width:26rem;margin:3rem auto;padding:0 1rem;color:#222}
 input,button{font-size:1rem;width:100%;box-sizing:border-box;padding:.7rem;margin:.4rem 0}
 button{background:#3a76f0;color:#fff;border:0;border-radius:.4rem}.err{color:#b00}</style></head><body>
-<h1>Signal access</h1>
-<p><b>${app}</b> wants access to your Signal account. It will return to <b>${dest}</b>.</p>
+<h1>Weather access</h1>
+<p><b>${app}</b> wants access to the weather server on <b>${server}</b>. It will return to <b>${dest}</b>.</p>
 ${error ? `<p class="err">${esc(error)}</p>` : ""}
 <form method="post" action="${esc(this.opts.loginPath)}">
 <input type="hidden" name="request_id" value="${esc(id)}">
